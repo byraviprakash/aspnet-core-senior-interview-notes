@@ -1,0 +1,11 @@
+flowchart LR
+    REQ([HTTP Request]) --> M1[Exception Handler]
+    M1 --> M2[HTTPS Redirect]
+    M2 --> M3[Static Files]
+    M3 --> M4[Routing]
+    M4 --> M5[CORS]
+    M5 --> M6[Authentication]
+    M6 --> M7[Authorization]
+    M7 --> EP[[Endpoint / Controller]]
+    EP -. response goes back in reverse .-> M1
+    M1 -.-> RES([HTTP Response])

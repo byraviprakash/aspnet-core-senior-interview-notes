@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant T as Thread-pool thread
+    participant M as async method
+    participant IO as Database / HTTP
+    T->>M: call GetOrderAsync()
+    M->>IO: start query
+    M-->>T: return incomplete Task (thread is FREE)
+    Note over T: thread serves other requests
+    IO-->>M: I/O completed
+    M->>T: any pool thread runs the continuation
+    T-->>M: method finishes, Task completes

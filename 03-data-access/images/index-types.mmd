@@ -1,0 +1,10 @@
+flowchart TB
+    subgraph CL[Clustered index - leaf IS the data]
+        R1[Root] --> I1[Intermediate]
+        I1 --> L1[Leaf: full row data sorted by key]
+    end
+    subgraph NC[Non-clustered index - leaf has key + pointer]
+        R2[Root] --> I2[Intermediate]
+        I2 --> L2[Leaf: key + row locator]
+        L2 -. key lookup .-> L1
+    end

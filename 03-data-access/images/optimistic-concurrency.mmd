@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant A as User A
+    participant B as User B
+    participant DB as Database
+    A->>DB: read Product (RowVersion = 1)
+    B->>DB: read Product (RowVersion = 1)
+    A->>DB: UPDATE ... WHERE Id=5 AND RowVersion=1
+    DB-->>A: 1 row updated (RowVersion = 2)
+    B->>DB: UPDATE ... WHERE Id=5 AND RowVersion=1
+    DB-->>B: 0 rows, DbUpdateConcurrencyException
+    B->>B: reload and retry or return 409 Conflict

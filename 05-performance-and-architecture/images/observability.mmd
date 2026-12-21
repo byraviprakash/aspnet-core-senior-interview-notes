@@ -1,0 +1,8 @@
+flowchart LR
+    S1[Orders API] -- OTLP --> COL[OpenTelemetry Collector]
+    S2[Payments API] -- OTLP --> COL
+    S1 -- traceparent header --> S2
+    COL --> LOGS[(Logs: Seq / Elastic / Loki)]
+    COL --> MET[(Metrics: Prometheus / Azure Monitor)]
+    COL --> TR[(Traces: Jaeger / Tempo / App Insights)]
+    MET --> AL[Dashboards + alerts]

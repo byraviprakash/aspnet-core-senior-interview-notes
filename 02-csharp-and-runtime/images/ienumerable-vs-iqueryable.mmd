@@ -1,0 +1,9 @@
+flowchart TB
+    subgraph E[IEnumerable - filter in app memory]
+        E1[App] -- SELECT * FROM Orders --> E2[(Database)]
+        E2 -- ALL rows --> E3[Where runs in C#]
+    end
+    subgraph Q[IQueryable - filter in database]
+        Q1[App: expression tree] -- SELECT ... WHERE Total > 1000 --> Q2[(Database)]
+        Q2 -- only matching rows --> Q3[Result]
+    end

@@ -1,0 +1,12 @@
+flowchart LR
+    R[Request with ClaimsPrincipal] --> P{Policy: CanRefund}
+    P --> RQ1[Requirement 1: permission claim]
+    P --> RQ2[Requirement 2: custom rule]
+    RQ1 --> H1[Handler A]
+    RQ2 --> H2[Handler B]
+    RQ2 --> H3[Handler C]
+    H1 --> D{All requirements succeeded?}
+    H2 --> D
+    H3 --> D
+    D -- yes --> OK[Endpoint runs]
+    D -- no --> F[403 Forbidden]

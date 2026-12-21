@@ -1,0 +1,6 @@
+flowchart TB
+    E2E[End-to-end tests: few, slow, expensive]
+    INT[Integration tests: WebApplicationFactory + Testcontainers]
+    UNIT[Unit tests: many, fast, cheap]
+    E2E --- INT
+    INT --- UNIT

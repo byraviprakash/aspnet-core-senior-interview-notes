@@ -1,0 +1,9 @@
+flowchart LR
+    PR[Pull request] --> B[Build + unit tests]
+    B --> SA[Static analysis + security scan]
+    SA --> IMG[Docker image to registry]
+    IMG --> STG[Deploy to staging + migrations]
+    STG --> SMK[Integration and smoke tests]
+    SMK --> APR{Approval}
+    APR --> PRD[Production: slot swap or canary]
+    PRD --> MON[Monitor + rollback if needed]

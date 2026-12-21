@@ -1,0 +1,7 @@
+flowchart LR
+    U([Client]) -- Command: PlaceOrder --> CH[Command handler]
+    CH --> DM[Domain model]
+    DM --> WDB[(Write DB)]
+    WDB -. events / replication .-> RDB[(Read model / replica)]
+    U -- Query: GetOrders --> QH[Query handler]
+    QH --> RDB

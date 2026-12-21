@@ -1,0 +1,11 @@
+flowchart LR
+    C([Client]) --> GW[API Gateway: auth + rate limit]
+    GW --> OS[Order service: idempotency key]
+    OS --> ODB[(Orders DB + Outbox)]
+    OS --> ORC[Saga orchestrator]
+    ORC --> INV[Inventory service]
+    ORC --> PAY[Payment service]
+    PAY --> PG[External payment gateway]
+    PG -. webhook .-> PAY
+    ORC --> MB{{Message broker}}
+    MB --> NOT[Notification service]

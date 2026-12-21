@@ -1,0 +1,10 @@
+flowchart TB
+    A[Authorization filters] --> R1[Resource filters: before]
+    R1 --> MB[Model binding + validation]
+    MB --> AC1[Action filters: before]
+    AC1 --> ACT[[Action method]]
+    ACT --> AC2[Action filters: after]
+    AC2 --> RE[Result filters]
+    RE --> EX[Result executes]
+    EX --> R2[Resource filters: after]
+    ACT -. throws .-> E[Exception filters]

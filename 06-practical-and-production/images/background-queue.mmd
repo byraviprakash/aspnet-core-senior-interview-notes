@@ -1,0 +1,7 @@
+flowchart LR
+    C([Client]) -- POST /reports --> API[API endpoint]
+    API -- enqueue job --> Q{{Channel / Hangfire / Broker}}
+    API -- 202 Accepted + status URL --> C
+    Q --> W[Worker: BackgroundService]
+    W -- new scope per job --> S[Scoped services + DbContext]
+    W -- done --> N[Notify: SignalR / email / status update]

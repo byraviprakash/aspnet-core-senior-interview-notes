@@ -1,0 +1,10 @@
+flowchart TB
+    R([Request]) --> EH[UseExceptionHandler - first middleware]
+    EH --> MW[Other middleware]
+    MW --> EP[Endpoint throws]
+    EP -- exception bubbles up --> EH
+    EH --> H1{IExceptionHandler 1 handles?}
+    H1 -- no --> H2{IExceptionHandler 2 handles?}
+    H1 -- yes --> PD[Log + ProblemDetails JSON]
+    H2 -- yes --> PD
+    H2 -- no --> DEF[Default 500 ProblemDetails]

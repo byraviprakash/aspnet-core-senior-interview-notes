@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant C as Client
+    participant A as Auth server
+    participant API as Orders API
+    C->>A: login (username + password)
+    A-->>C: access token (15 min) + refresh token
+    C->>API: GET /orders (Bearer access token)
+    API-->>C: 200 OK
+    Note over C,API: 15 minutes later
+    C->>API: GET /orders (expired token)
+    API-->>C: 401 Unauthorized
+    C->>A: POST /token/refresh (refresh token)
+    A->>A: validate, revoke old, issue new pair (rotation)
+    A-->>C: new access token + new refresh token

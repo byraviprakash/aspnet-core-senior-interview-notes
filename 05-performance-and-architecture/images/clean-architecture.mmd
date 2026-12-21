@@ -1,0 +1,6 @@
+flowchart TB
+    API[Presentation / API: controllers, minimal APIs, DI setup] --> APP
+    INF[Infrastructure: EF Core, Redis, email, message bus] --> APP
+    APP[Application: use cases, interfaces, DTOs] --> DOM
+    DOM[Domain: entities, value objects, business rules]
+    INF -. implements interfaces from .-> APP

@@ -1,0 +1,9 @@
+flowchart LR
+    C([Client]) --> K[Kestrel]
+    K --> MW[Middleware pipeline]
+    MW --> RT[Routing: select endpoint]
+    RT --> AU[CORS / AuthN / AuthZ]
+    AU --> EP[Endpoint]
+    EP --> F[Filters + model binding + action]
+    F --> RS[Result]
+    RS -. back through middleware .-> C

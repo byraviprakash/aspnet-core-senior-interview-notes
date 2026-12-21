@@ -1,0 +1,7 @@
+flowchart LR
+    A[appsettings.json] --> B[appsettings.Environment.json]
+    B --> C[User Secrets - Dev only]
+    C --> D[Environment variables]
+    D --> E[Command-line args]
+    E --> F((Final IConfiguration))
+    F --> G[Options classes via BindConfiguration]

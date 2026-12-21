@@ -1,0 +1,6 @@
+flowchart LR
+    API[Order service] -- one DB transaction --> DB[(Orders table + Outbox table)]
+    W[Outbox publisher - BackgroundService] -- poll unsent rows --> DB
+    W -- publish --> MB{{Broker}}
+    W -- mark as sent --> DB
+    MB --> CON[Consumer: checks Inbox for duplicates]

@@ -1,0 +1,8 @@
+flowchart LR
+    N([new object]) --> G0[Gen 0: young, collected often]
+    G0 -- survives GC --> G1[Gen 1: buffer]
+    G1 -- survives GC --> G2[Gen 2: long-lived, full GC is costly]
+    G0 -- unreachable --> X((freed))
+    G1 -- unreachable --> X
+    G2 -- unreachable --> X
+    BIG([object of 85,000 bytes or more]) --> LOH[Large Object Heap: collected with Gen 2]

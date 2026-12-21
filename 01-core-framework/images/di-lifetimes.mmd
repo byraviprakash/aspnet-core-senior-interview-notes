@@ -1,0 +1,15 @@
+flowchart TB
+    subgraph APP[Application lifetime]
+        S[(Singleton: 1 instance)]
+        subgraph R1[Request 1 scope]
+            SC1[Scoped A]
+            T1[Transient x]
+            T2[Transient y]
+        end
+        subgraph R2[Request 2 scope]
+            SC2[Scoped B]
+            T3[Transient z]
+        end
+    end
+    R1 --> S
+    R2 --> S

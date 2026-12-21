@@ -1,0 +1,11 @@
+flowchart LR
+    C([Web / Mobile]) --> GW[API Gateway: YARP / APIM]
+    GW --> O[Order service]
+    GW --> P[Payment service]
+    GW --> I[Inventory service]
+    O --> ODB[(Orders DB)]
+    P --> PDB[(Payments DB)]
+    I --> IDB[(Inventory DB)]
+    O -- OrderPlaced event --> MB{{Message broker}}
+    MB --> P
+    MB --> I

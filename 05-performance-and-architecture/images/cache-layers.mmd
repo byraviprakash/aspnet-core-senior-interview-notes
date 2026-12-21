@@ -1,0 +1,7 @@
+flowchart LR
+    C([Client]) --> BR[Browser cache]
+    BR --> CDN[CDN edge]
+    CDN --> OC[Output cache in API]
+    OC --> L1[L1 in-memory]
+    L1 --> L2[(L2 Redis)]
+    L2 --> DB[(Database)]

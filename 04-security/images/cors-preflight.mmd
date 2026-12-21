@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant B as Browser (app.example.com)
+    participant API as API (api.example.com)
+    B->>API: OPTIONS /orders (Origin, Access-Control-Request-Method: PUT)
+    API-->>B: 204 + Access-Control-Allow-Origin / Methods / Headers
+    alt allowed
+        B->>API: PUT /orders/5 (Authorization header)
+        API-->>B: 200 + Access-Control-Allow-Origin
+        Note over B: JavaScript can read the response
+    else not allowed
+        Note over B: browser blocks the call (CORS error in console)
+    end

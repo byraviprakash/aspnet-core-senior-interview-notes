@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant U as User / Browser
+    participant C as Client app
+    participant AS as Authorization server
+    participant API as Resource API
+    C->>C: create code_verifier and code_challenge
+    C->>AS: redirect /authorize (client_id, scope, code_challenge)
+    U->>AS: login + consent
+    AS-->>C: redirect back with authorization code
+    C->>AS: POST /token (code + code_verifier)
+    AS-->>C: access token + ID token + refresh token
+    C->>API: call with Bearer access token
+    API-->>C: data

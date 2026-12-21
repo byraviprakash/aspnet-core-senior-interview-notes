@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant C as Client
+    participant API as Payments API
+    participant DB as Database
+    C->>API: POST /payments (Idempotency-Key: abc-123)
+    API->>DB: key abc-123 exists?
+    DB-->>API: no
+    API->>API: charge card
+    API->>DB: save key + response
+    API-->>C: 201 Created
+    Note over C: network timeout, client retries
+    C->>API: POST /payments (Idempotency-Key: abc-123)
+    API->>DB: key abc-123 exists?
+    DB-->>API: yes, stored response
+    API-->>C: same 201 response (no second charge)

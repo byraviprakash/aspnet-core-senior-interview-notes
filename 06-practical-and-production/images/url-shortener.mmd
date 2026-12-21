@@ -1,0 +1,8 @@
+flowchart LR
+    U([User]) --> LB[Load balancer / CDN]
+    LB --> API[Shortener API instances]
+    API -- 1. lookup code --> R[(Redis cache)]
+    API -- 2. on miss --> DB[(Key-value / sharded SQL)]
+    API -- create: unique ID to Base62 --> IDG[ID generator]
+    API -- click event async --> Q{{Queue}}
+    Q --> AN[Analytics worker]

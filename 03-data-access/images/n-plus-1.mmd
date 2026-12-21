@@ -1,0 +1,9 @@
+flowchart LR
+    subgraph BAD[N+1: 1 + N queries]
+        A1[SELECT * FROM Customers] --> B1[SELECT orders WHERE CustomerId=1]
+        A1 --> B2[SELECT orders WHERE CustomerId=2]
+        A1 --> B3[... one query per customer]
+    end
+    subgraph GOOD[Fixed: 1 query]
+        C1[SELECT Customers JOIN or sub-select Orders]
+    end
